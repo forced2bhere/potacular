@@ -3,149 +3,54 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Potacular — Technology, Adventures & Life</title>
-<meta name="description" content="An ongoing experiment in technology, adventure, and life. Always something cooking.">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500&display=swap" rel="stylesheet">
+<title>Potacular</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400&display=swap" rel="stylesheet">
 <style>
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
 html, body {
   height: 100%;
-  font-family: 'Inter', 'Helvetica Neue', sans-serif;
-  background: #060504;
-  color: #fff;
   overflow: hidden;
+  font-family: 'Inter', 'Helvetica Neue', sans-serif;
+  background: #02050f;
 }
 
-/* ============================================================
-   LAVA LAMP — CSS blob + filter technique
-   ============================================================ */
-.lamp {
+/* ── Full-screen nebula background ── */
+.bg {
   position: fixed;
   inset: 0;
+  background: url('dolphin.jpg') center center / cover no-repeat;
   z-index: 0;
-  background: #060504;
-  filter: contrast(20) blur(0px);
 }
 
-.blobs {
-  position: absolute;
-  inset: 0;
-  filter: blur(50px);
-  will-change: transform;
-  transition: transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-}
-
-.blob {
-  position: absolute;
-  border-radius: 50%;
-  animation: float linear infinite;
-  will-change: transform;
-}
-
-/* Richer palette — deep amber, copper, molten gold */
-.b1  { width: 420px; height: 420px; background: #c47a12; top: 62%;  left: 28%; animation-duration: 19s; animation-delay: 0s;   }
-.b2  { width: 290px; height: 290px; background: #e8943a; top: 80%;  left: 55%; animation-duration: 23s; animation-delay: -4s;  }
-.b3  { width: 340px; height: 340px; background: #a85608; top: 90%;  left: 8%;  animation-duration: 27s; animation-delay: -9s;  }
-.b4  { width: 210px; height: 210px; background: #f0b030; top: 70%;  left: 72%; animation-duration: 21s; animation-delay: -14s; }
-.b5  { width: 260px; height: 260px; background: #d4761a; top: 86%;  left: 44%; animation-duration: 25s; animation-delay: -7s;  }
-.b6  { width: 170px; height: 170px; background: #f5c040; top: 74%;  left: 82%; animation-duration: 17s; animation-delay: -11s; }
-.b7  { width: 310px; height: 310px; background: #b84e0a; top: 94%;  left: 18%; animation-duration: 29s; animation-delay: -3s;  }
-.b8  { width: 190px; height: 190px; background: #e89028; top: 66%;  left: 62%; animation-duration: 20s; animation-delay: -17s; }
-.b9  { width: 270px; height: 270px; background: #ba6a10; top: 88%;  left: 36%; animation-duration: 24s; animation-delay: -6s;  }
-.b10 { width: 150px; height: 150px; background: #f2b838; top: 77%;  left: 92%; animation-duration: 16s; animation-delay: -20s; }
-/* extra depth blobs */
-.b11 { width: 480px; height: 480px; background: #9a4206; top: 98%;  left: 50%; animation-duration: 34s; animation-delay: -12s; }
-.b12 { width: 120px; height: 120px; background: #fad060; top: 72%;  left: 15%; animation-duration: 13s; animation-delay: -22s; }
-
-@keyframes float {
-  0%   { transform: translateY(0px)   translateX(0px)   scale(1);    }
-  20%  { transform: translateY(-38vh) translateX(9vw)   scale(1.08); }
-  40%  { transform: translateY(-68vh) translateX(-6vw)  scale(0.93); }
-  55%  { transform: translateY(-88vh) translateX(13vw)  scale(1.06); }
-  70%  { transform: translateY(-62vh) translateX(-11vw) scale(1.1);  }
-  85%  { transform: translateY(-32vh) translateX(6vw)   scale(0.95); }
-  100% { transform: translateY(0px)   translateX(0px)   scale(1);    }
-}
-.b2  { animation-name: float2; }
-.b3  { animation-name: float3; }
-.b4  { animation-name: float4; }
-.b5  { animation-name: float5; }
-.b6  { animation-name: float6; }
-.b11 { animation-name: float7; }
-.b12 { animation-name: float8; }
-
-@keyframes float2 {
-  0%   { transform: translateY(0)     translateX(0)     scale(1);    }
-  25%  { transform: translateY(-48vh) translateX(-13vw) scale(1.06); }
-  50%  { transform: translateY(-82vh) translateX(9vw)   scale(0.91); }
-  75%  { transform: translateY(-42vh) translateX(-7vw)  scale(1.12); }
-  100% { transform: translateY(0)     translateX(0)     scale(1);    }
-}
-@keyframes float3 {
-  0%   { transform: translateY(0)     translateX(0)    scale(1);    }
-  30%  { transform: translateY(-58vh) translateX(16vw) scale(1.1);  }
-  60%  { transform: translateY(-92vh) translateX(-9vw) scale(0.87); }
-  80%  { transform: translateY(-38vh) translateX(11vw) scale(1.04); }
-  100% { transform: translateY(0)     translateX(0)    scale(1);    }
-}
-@keyframes float4 {
-  0%   { transform: translateY(0)     translateX(0)      scale(1);    }
-  20%  { transform: translateY(-28vh) translateX(-15vw)  scale(0.94); }
-  45%  { transform: translateY(-72vh) translateX(7vw)    scale(1.16); }
-  70%  { transform: translateY(-52vh) translateX(-11vw)  scale(0.89); }
-  100% { transform: translateY(0)     translateX(0)      scale(1);    }
-}
-@keyframes float5 {
-  0%   { transform: translateY(0)     translateX(0)    scale(1);    }
-  35%  { transform: translateY(-62vh) translateX(11vw) scale(1.08); }
-  65%  { transform: translateY(-42vh) translateX(-9vw) scale(0.92); }
-  100% { transform: translateY(0)     translateX(0)    scale(1);    }
-}
-@keyframes float6 {
-  0%   { transform: translateY(0)     translateX(0)      scale(1);    }
-  40%  { transform: translateY(-78vh) translateX(-17vw)  scale(1.22); }
-  70%  { transform: translateY(-22vh) translateX(13vw)   scale(0.84); }
-  100% { transform: translateY(0)     translateX(0)      scale(1);    }
-}
-@keyframes float7 {
-  0%   { transform: translateY(0)     translateX(0)    scale(1);    }
-  50%  { transform: translateY(-50vh) translateX(-5vw) scale(1.04); }
-  100% { transform: translateY(0)     translateX(0)    scale(1);    }
-}
-@keyframes float8 {
-  0%   { transform: translateY(0)     translateX(0)    scale(1);    }
-  33%  { transform: translateY(-40vh) translateX(18vw) scale(1.15); }
-  66%  { transform: translateY(-70vh) translateX(-4vw) scale(0.9);  }
-  100% { transform: translateY(0)     translateX(0)    scale(1);    }
-}
-
-/* ============================================================
-   VIGNETTE
-   ============================================================ */
-.lamp-vignette {
-  position: fixed;
-  inset: 0;
-  z-index: 1;
-  background:
-    radial-gradient(ellipse at center, transparent 0%, rgba(6,5,4,0.55) 70%, rgba(6,5,4,0.85) 100%);
-  pointer-events: none;
-}
-
-/* subtle noise texture overlay */
-.lamp-vignette::after {
+/* Dark overlay so text is readable */
+.bg::after {
   content: '';
   position: absolute;
   inset: 0;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
-  opacity: 0.4;
-  pointer-events: none;
+  background: rgba(2, 5, 15, 0.52);
 }
 
-/* ============================================================
-   MAIN CONTENT
-   ============================================================ */
+/* ── Stars twinkling overlay ── */
+.stars {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+.star {
+  position: absolute;
+  border-radius: 50%;
+  background: #fff;
+  animation: twinkle linear infinite;
+}
+@keyframes twinkle {
+  0%,100% { opacity: 0.08; transform: scale(1); }
+  50%      { opacity: 0.9;  transform: scale(1.4); }
+}
+
+/* ── Content ── */
 main {
   position: relative;
   z-index: 2;
@@ -157,334 +62,206 @@ main {
   justify-content: center;
   text-align: center;
   padding: 2rem;
-  gap: 0;
+  color: #fff;
   user-select: none;
 }
 
-/* ============================================================
-   LOGO
-   ============================================================ */
 .logo {
-  font-size: clamp(3rem, 11vw, 6.5rem);
+  font-size: clamp(2.6rem, 9vw, 5.5rem);
   font-weight: 200;
-  letter-spacing: 0.2em;
+  letter-spacing: 0.22em;
   text-transform: lowercase;
-  color: rgba(255,255,255,0.9);
+  color: rgba(255,255,255,0.88);
   line-height: 1;
   margin-bottom: 0;
-  animation: fadeUp 1.2s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: fadeUp 1.4s cubic-bezier(0.16,1,0.3,1) both;
 }
-.logo-dot {
-  color: #e8943a;
-  font-weight: 400;
-}
+.logo-dot { color: #7ec8e3; font-weight: 300; }
 
-@keyframes fadeUp {
-  from { opacity: 0; transform: translateY(16px); }
-  to   { opacity: 1; transform: translateY(0); }
-}
-
-/* ============================================================
-   DIVIDER LINE
-   ============================================================ */
 .divider {
   width: 1px;
   height: 0;
   background: linear-gradient(to bottom, transparent, rgba(255,255,255,0.15), transparent);
-  margin: 2.2rem auto;
-  animation: growLine 1s 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  margin: 2rem auto;
+  animation: growLine 1s 0.6s cubic-bezier(0.16,1,0.3,1) forwards;
 }
-@keyframes growLine {
-  to { height: 40px; }
-}
+@keyframes growLine { to { height: 36px; } }
 
-/* ============================================================
-   PILLARS  (Technology · Adventures · Life)
-   ============================================================ */
-.pillars {
-  display: flex;
-  align-items: center;
-  gap: 1.4rem;
-  margin-bottom: 2rem;
-  animation: fadeUp 1s 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+/* ── Computing Stand By text ── */
+.standby-wrap {
+  animation: fadeUp 1s 0.5s cubic-bezier(0.16,1,0.3,1) both;
+  margin-bottom: 2.4rem;
 }
-.pillar {
-  font-size: 0.6rem;
-  font-weight: 500;
-  letter-spacing: 0.22em;
+.standby {
+  font-size: clamp(0.75rem, 2.5vw, 1rem);
+  font-weight: 300;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: rgba(255,255,255,0.32);
-  transition: color 0.3s;
-}
-.pillar.lit { color: rgba(232,148,58,0.8); }
-.pillar-sep {
-  width: 3px; height: 3px;
-  border-radius: 50%;
-  background: rgba(255,255,255,0.15);
-}
-
-/* ============================================================
-   TYPEWRITER TAGLINE
-   ============================================================ */
-.tagline-wrap {
-  min-height: 2.8rem;
+  color: rgba(255,255,255,0.55);
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-bottom: 2.6rem;
-  animation: fadeUp 1s 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+  gap: 0.7rem;
 }
-.tagline {
-  font-size: clamp(0.8rem, 2.2vw, 1.05rem);
+/* Animated dot loader */
+.dots {
+  display: inline-flex;
+  gap: 5px;
+  align-items: center;
+}
+.dots span {
+  display: block;
+  width: 5px; height: 5px;
+  border-radius: 50%;
+  background: #7ec8e3;
+  animation: dotPulse 1.4s ease-in-out infinite;
+}
+.dots span:nth-child(2) { animation-delay: 0.2s; }
+.dots span:nth-child(3) { animation-delay: 0.4s; }
+@keyframes dotPulse {
+  0%,80%,100% { opacity: 0.2; transform: scale(0.7); }
+  40%          { opacity: 1;   transform: scale(1); }
+}
+
+/* Typewriter sub-line */
+.sub {
+  font-size: clamp(0.6rem, 1.5vw, 0.72rem);
   font-weight: 300;
-  letter-spacing: 0.06em;
-  color: rgba(255,255,255,0.5);
-  max-width: 560px;
-  line-height: 1.7;
+  letter-spacing: 0.12em;
+  color: rgba(255,255,255,0.28);
+  margin-top: 1rem;
+  min-height: 1.2em;
 }
 .cursor {
   display: inline-block;
-  width: 1.5px;
-  height: 1em;
-  background: rgba(232,148,58,0.7);
+  width: 1.5px; height: 0.85em;
+  background: rgba(126,200,227,0.6);
   margin-left: 2px;
   vertical-align: middle;
   animation: blink 1s step-end infinite;
 }
-@keyframes blink {
-  0%,100% { opacity: 1; }
-  50%     { opacity: 0; }
-}
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
 
-/* ============================================================
-   STATUS + LINKS ROW
-   ============================================================ */
-.bottom-row {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  flex-wrap: wrap;
-  justify-content: center;
-  animation: fadeUp 1s 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-
+/* ── Status pill ── */
 .status {
   display: inline-flex;
   align-items: center;
   gap: 0.55rem;
-  font-size: 0.65rem;
-  font-weight: 400;
-  letter-spacing: 0.12em;
+  font-size: 0.62rem;
+  font-weight: 300;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: rgba(255,255,255,0.25);
+  color: rgba(255,255,255,0.22);
   border: 1px solid rgba(255,255,255,0.08);
   border-radius: 40px;
   padding: 0.45rem 1.1rem;
-  transition: border-color 0.3s, color 0.3s;
+  animation: fadeUp 1s 1s cubic-bezier(0.16,1,0.3,1) both;
 }
-.status:hover { border-color: rgba(255,255,255,0.18); color: rgba(255,255,255,0.45); }
-
 .status-dot {
   width: 5px; height: 5px;
   border-radius: 50%;
-  background: #e8943a;
+  background: #7ec8e3;
   animation: pulse 2.4s ease-in-out infinite;
 }
 @keyframes pulse {
-  0%,100% { opacity: 1; transform: scale(1); }
-  50%     { opacity: 0.35; transform: scale(0.65); }
+  0%,100% { opacity:1; transform:scale(1); }
+  50%      { opacity:0.3; transform:scale(0.6); }
 }
 
-.nav-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  font-size: 0.65rem;
-  font-weight: 400;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: rgba(255,255,255,0.2);
-  text-decoration: none;
-  border: 1px solid rgba(255,255,255,0.07);
-  border-radius: 40px;
-  padding: 0.45rem 1.1rem;
-  transition: border-color 0.3s, color 0.3s;
-}
-.nav-link:hover { border-color: rgba(232,148,58,0.4); color: rgba(232,148,58,0.75); }
-.nav-link svg { opacity: 0.6; }
-
-/* ============================================================
-   CORNER COORDINATES (decorative)
-   ============================================================ */
+/* ── Corner labels ── */
 .corner {
   position: fixed;
   z-index: 3;
-  font-size: 0.55rem;
+  font-size: 0.52rem;
   font-weight: 300;
   letter-spacing: 0.12em;
-  color: rgba(255,255,255,0.1);
-  font-variant-numeric: tabular-nums;
+  color: rgba(255,255,255,0.12);
   pointer-events: none;
-  animation: fadeUp 2s 1.2s both;
+  animation: fadeUp 2s 1.4s both;
 }
-.corner-bl { bottom: 1.6rem; left: 2rem; text-align: left; }
-.corner-br { bottom: 1.6rem; right: 2rem; text-align: right; }
+.corner-bl { bottom: 1.6rem; left: 2rem; }
+.corner-br { bottom: 1.6rem; right: 2rem; }
+
+@keyframes fadeUp {
+  from { opacity:0; transform:translateY(14px); }
+  to   { opacity:1; transform:translateY(0); }
+}
 
 </style>
 </head>
 <body>
 
-<!-- ===== LAVA LAMP ===== -->
-<div class="lamp" id="lamp" aria-hidden="true">
-  <div class="blobs" id="blobs">
-    <div class="blob b1"></div>
-    <div class="blob b2"></div>
-    <div class="blob b3"></div>
-    <div class="blob b4"></div>
-    <div class="blob b5"></div>
-    <div class="blob b6"></div>
-    <div class="blob b7"></div>
-    <div class="blob b8"></div>
-    <div class="blob b9"></div>
-    <div class="blob b10"></div>
-    <div class="blob b11"></div>
-    <div class="blob b12"></div>
-  </div>
-</div>
-<div class="lamp-vignette" aria-hidden="true"></div>
+<div class="bg"></div>
 
-<!-- ===== CONTENT ===== -->
+<!-- Twinkling stars generated by JS -->
+<div class="stars" id="stars"></div>
+
 <main>
-
-  <div class="pillars" id="pillars">
-    <span class="pillar lit">potacular</span>
-    <span class="pillar-sep"></span>
-    <span class="pillar lit">stand&nbsp;by</span>
-  </div>
-
   <h1 class="logo">potacular<span class="logo-dot">.</span></h1>
-
   <div class="divider"></div>
 
-  <div class="tagline-wrap">
-    <p class="tagline" id="tagline"><span id="typed"></span><span class="cursor"></span></p>
-  </div>
-
-  <div class="bottom-row">
-    <div class="status">
-      <span class="status-dot"></span>
-      Computing&hellip;
+  <div class="standby-wrap">
+    <div class="standby">
+      Computing, Standby
+      <div class="dots"><span></span><span></span><span></span></div>
     </div>
-    <a class="nav-link" href="/wedding">
-      <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21C12 21 4 13.5 4 8a8 8 0 0 1 16 0c0 5.5-8 13-8 13z"/></svg>
-      The Wedding
-    </a>
+    <p class="sub"><span id="typed"></span><span class="cursor"></span></p>
   </div>
 
+  <div class="status">
+    <span class="status-dot"></span>
+    Initializing
+  </div>
 </main>
 
-<!-- ===== CORNER LABELS ===== -->
-<div class="corner corner-bl" id="coords">42.4224° N, 71.0661° W</div>
+<div class="corner corner-bl">42.4224° N &nbsp;·&nbsp; 71.0661° W</div>
 <div class="corner corner-br">EST. 2024</div>
 
 <script>
-// ── Typewriter cycling taglines ───────────────────────────────────────────────
+// ── Generate twinkling stars ──────────────────────────────
+const starsEl = document.getElementById('stars');
+for (let i = 0; i < 120; i++) {
+  const s = document.createElement('div');
+  s.className = 'star';
+  const size = Math.random() * 2.2 + 0.6;
+  s.style.cssText = `
+    width:${size}px; height:${size}px;
+    top:${Math.random()*100}%;
+    left:${Math.random()*100}%;
+    animation-duration:${2.5 + Math.random()*4}s;
+    animation-delay:${Math.random()*5}s;
+  `;
+  starsEl.appendChild(s);
+}
+
+// ── Typewriter sub-lines ──────────────────────────────────
 const lines = [
-  "Computing... stand by.",
-  "Initializing something worth waiting for.",
-  "Stand by. Good things take time.",
-  "Loading the next chapter.",
-  "Work in progress. Check back soon.",
-  "Stand by...",
   "Something is being built here.",
+  "Good things take time.",
+  "Loading the next chapter.",
+  "Stand by for something worth the wait.",
+  "Work in progress.",
+  "The lab is warming up.",
 ];
+let li = 0, ci = 0, del = false;
+const typed = document.getElementById('typed');
 
-const pillarMap = [
-  [0],     // technology
-  [1],     // adventure
-  [2],     // life
-  [0, 2],  // technology + life
-  [0],     // technology
-  [0, 1],  // technology + adventure
-  [0, 2],  // technology + life
-];
-
-const typed    = document.getElementById('typed');
-const pillars  = document.querySelectorAll('.pillar');
-
-let lineIdx    = 0;
-let charIdx    = 0;
-let deleting   = false;
-let pauseTimer = null;
-
-function typeStep() {
-  const line = lines[lineIdx];
-
-  if (!deleting && charIdx <= line.length) {
-    typed.textContent = line.slice(0, charIdx);
-    charIdx++;
-    // light up pillars at start of each line
-    if (charIdx === 1) {
-      pillars.forEach(p => p.classList.remove('lit'));
-      (pillarMap[lineIdx] || []).forEach(i => pillars[i] && pillars[i].classList.add('lit'));
-    }
-    pauseTimer = setTimeout(typeStep, charIdx === line.length + 1 ? 2600 : 42 + Math.random() * 18);
-  } else if (!deleting && charIdx > line.length) {
-    deleting = true;
-    pauseTimer = setTimeout(typeStep, 80);
-  } else if (deleting && charIdx > 0) {
-    charIdx--;
-    typed.textContent = line.slice(0, charIdx);
-    pauseTimer = setTimeout(typeStep, 22);
+function tick() {
+  const line = lines[li];
+  if (!del && ci <= line.length) {
+    typed.textContent = line.slice(0, ci++);
+    setTimeout(tick, ci > line.length ? 2800 : 45 + Math.random()*20);
+  } else if (!del) {
+    del = true; setTimeout(tick, 80);
+  } else if (ci > 0) {
+    typed.textContent = line.slice(0, --ci);
+    setTimeout(tick, 24);
   } else {
-    deleting = false;
-    lineIdx  = (lineIdx + 1) % lines.length;
-    pauseTimer = setTimeout(typeStep, 400);
+    del = false; li = (li + 1) % lines.length;
+    setTimeout(tick, 400);
   }
 }
-
-setTimeout(typeStep, 900);
-
-// ── Mouse parallax on blob layer ─────────────────────────────────────────────
-const blobLayer = document.getElementById('blobs');
-let mx = 0, my = 0, cx = 0, cy = 0;
-let raf = null;
-
-document.addEventListener('mousemove', e => {
-  const px = (e.clientX / window.innerWidth  - 0.5);
-  const py = (e.clientY / window.innerHeight - 0.5);
-  mx = px * 18;   // max ±18px drift
-  my = py * 12;
-});
-
-function lerp(a, b, t) { return a + (b - a) * t; }
-
-function tickParallax() {
-  cx = lerp(cx, mx, 0.04);
-  cy = lerp(cy, my, 0.04);
-  blobLayer.style.transform = `translate(${cx}px, ${cy}px)`;
-  raf = requestAnimationFrame(tickParallax);
-}
-tickParallax();
-
-// Touch parallax (tilt on mobile)
-window.addEventListener('deviceorientation', e => {
-  if (e.gamma == null) return;
-  mx = (e.gamma / 45)  *  16;
-  my = (e.beta  / 45)  *  10;
-}, { passive: true });
-
-// ── Live coordinates (decorative) ────────────────────────────────────────────
-// Gently drift the displayed coordinates as a nod to movement & exploration
-const base = { lat: 42.4224, lon: -71.0661 };
-const coordEl = document.getElementById('coords');
-let drift = 0;
-setInterval(() => {
-  drift += 0.00001;
-  const lat = (base.lat  + Math.sin(drift * 137) * 0.002).toFixed(4);
-  const lon = (base.lon  + Math.cos(drift * 89)  * 0.002).toFixed(4);
-  coordEl.textContent = `${lat}° N, ${Math.abs(lon)}° W`;
-}, 80);
+setTimeout(tick, 1200);
 </script>
 
 </body>
