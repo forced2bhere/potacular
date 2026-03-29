@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Potacular</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400&display=swap" rel="stylesheet">
+<style>
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Inter', 'Helvetica Neue', sans-serif;
+  background: #080706;
+  color: #fff;
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ============================================================
+   LAVA LAMP — CSS blob + filter technique
+   ============================================================ */
+.lamp {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  /* black background inside the filter layer so the
+     blur+contrast trick produces clean blob edges */
+  background: #080706;
+  filter: contrast(18) blur(0px);
+}
+
+.blobs {
+  position: absolute;
+  inset: 0;
+  /* blobs are blurred, then contrast sharpens them into fluid shapes */
+  filter: blur(45px);
+}
+
+.blob {
+  position: absolute;
+  border-radius: 50%;
+  animation: float linear infinite;
+  will-change: transform;
+}
+
+/* Warm amber/gold tones — modern & rich */
+.b1  { width: 380px; height: 380px; background: #c47a12; top: 60%;  left: 30%; animation-duration: 18s; animation-delay: 0s;   }
+.b2  { width: 280px; height: 280px; background: #e8943a; top: 80%;  left: 55%; animation-duration: 22s; animation-delay: -4s;  }
+.b3  { width: 320px; height: 320px; background: #b86510; top: 90%;  left: 10%; animation-duration: 26s; animation-delay: -9s;  }
+.b4  { width: 200px; height: 200px; background: #f0b840; top: 70%;  left: 70%; animation-duration: 20s; animation-delay: -14s; }
+.b5  { width: 240px; height: 240px; background: #d4821a; top: 85%;  left: 45%; animation-duration: 24s; animation-delay: -7s;  }
+.b6  { width: 160px; height: 160px; background: #f5c85a; top: 75%;  left: 80%; animation-duration: 16s; animation-delay: -11s; }
+.b7  { width: 300px; height: 300px; background: #c05c0e; top: 95%;  left: 20%; animation-duration: 28s; animation-delay: -3s;  }
+.b8  { width: 180px; height: 180px; background: #e8a030; top: 65%;  left: 60%; animation-duration: 19s; animation-delay: -17s; }
+.b9  { width: 260px; height: 260px; background: #ba7015; top: 88%;  left: 38%; animation-duration: 23s; animation-delay: -6s;  }
+.b10 { width: 140px; height: 140px; background: #f2c040; top: 78%;  left: 90%; animation-duration: 15s; animation-delay: -20s; }
+
+@keyframes float {
+  0%   { transform: translateY(0px)   translateX(0px)   scale(1); }
+  20%  { transform: translateY(-35vh) translateX(8vw)   scale(1.08); }
+  40%  { transform: translateY(-65vh) translateX(-5vw)  scale(0.94); }
+  55%  { transform: translateY(-85vh) translateX(12vw)  scale(1.05); }
+  70%  { transform: translateY(-60vh) translateX(-10vw) scale(1.1); }
+  85%  { transform: translateY(-30vh) translateX(5vw)   scale(0.96); }
+  100% { transform: translateY(0px)   translateX(0px)   scale(1); }
+}
+
+/* Each blob gets a slightly different path via translate offset */
+.b2  { animation-name: float2; }
+.b3  { animation-name: float3; }
+.b4  { animation-name: float4; }
+.b5  { animation-name: float5; }
+.b6  { animation-name: float6; }
+
+@keyframes float2 {
+  0%   { transform: translateY(0)     translateX(0)     scale(1); }
+  25%  { transform: translateY(-45vh) translateX(-12vw) scale(1.06); }
+  50%  { transform: translateY(-80vh) translateX(8vw)   scale(0.92); }
+  75%  { transform: translateY(-40vh) translateX(-6vw)  scale(1.12); }
+  100% { transform: translateY(0)     translateX(0)     scale(1); }
+}
+@keyframes float3 {
+  0%   { transform: translateY(0)     translateX(0)    scale(1); }
+  30%  { transform: translateY(-55vh) translateX(15vw) scale(1.1); }
+  60%  { transform: translateY(-90vh) translateX(-8vw) scale(0.88); }
+  80%  { transform: translateY(-35vh) translateX(10vw) scale(1.04); }
+  100% { transform: translateY(0)     translateX(0)    scale(1); }
+}
+@keyframes float4 {
+  0%   { transform: translateY(0)     translateX(0)     scale(1); }
+  20%  { transform: translateY(-25vh) translateX(-14vw) scale(0.95); }
+  45%  { transform: translateY(-70vh) translateX(6vw)   scale(1.15); }
+  70%  { transform: translateY(-50vh) translateX(-10vw) scale(0.9); }
+  100% { transform: translateY(0)     translateX(0)     scale(1); }
+}
+@keyframes float5 {
+  0%   { transform: translateY(0)     translateX(0)    scale(1); }
+  35%  { transform: translateY(-60vh) translateX(10vw) scale(1.08); }
+  65%  { transform: translateY(-40vh) translateX(-8vw) scale(0.93); }
+  100% { transform: translateY(0)     translateX(0)    scale(1); }
+}
+@keyframes float6 {
+  0%   { transform: translateY(0)     translateX(0)     scale(1); }
+  40%  { transform: translateY(-75vh) translateX(-16vw) scale(1.2); }
+  70%  { transform: translateY(-20vh) translateX(12vw)  scale(0.85); }
+  100% { transform: translateY(0)     translateX(0)     scale(1); }
+}
+
+/* Dark vignette over the lamp to keep text readable */
+.lamp-vignette {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  background:
+    radial-gradient(ellipse at center, transparent 20%, rgba(8,7,6,0.65) 100%);
+  pointer-events: none;
+}
+
+/* ============================================================
+   CONTENT
+   ============================================================ */
+main {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  padding: 2rem;
+  user-select: none;
+}
+
+.logo {
+  font-size: clamp(2.8rem, 10vw, 6rem);
+  font-weight: 200;
+  letter-spacing: 0.18em;
+  text-transform: lowercase;
+  color: rgba(255,255,255,0.92);
+  margin-bottom: 1.6rem;
+  line-height: 1;
+}
+
+.logo-dot {
+  color: #e8943a;
+  font-weight: 300;
+}
+
+.tagline {
+  font-size: clamp(0.75rem, 2vw, 0.95rem);
+  font-weight: 300;
+  letter-spacing: 0.12em;
+  color: rgba(255,255,255,0.45);
+  text-transform: uppercase;
+  line-height: 2;
+  max-width: 480px;
+  margin: 0 auto 2.5rem;
+}
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.7rem;
+  font-weight: 300;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.28);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 40px;
+  padding: 0.5rem 1.2rem;
+}
+
+.status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #e8943a;
+  animation: pulse 2.4s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.4; transform: scale(0.7); }
+}
+
+</style>
+</head>
+<body>
+
+<!-- ===== LAVA LAMP ===== -->
+<div class="lamp" aria-hidden="true">
+  <div class="blobs">
+    <div class="blob b1"></div>
+    <div class="blob b2"></div>
+    <div class="blob b3"></div>
+    <div class="blob b4"></div>
+    <div class="blob b5"></div>
+    <div class="blob b6"></div>
+    <div class="blob b7"></div>
+    <div class="blob b8"></div>
+    <div class="blob b9"></div>
+    <div class="blob b10"></div>
+  </div>
+</div>
+<div class="lamp-vignette"></div>
+
+<!-- ===== CONTENT ===== -->
+<main>
+  <h1 class="logo">potacular<span class="logo-dot">.</span></h1>
+  <p class="tagline">
+    A lab for software, technology &amp; ideas.<br>
+    Something is always cooking here.
+  </p>
+  <div class="status">
+    <span class="status-dot"></span>
+    Stay tuned
+  </div>
+</main>
+
+</body>
+</html>
